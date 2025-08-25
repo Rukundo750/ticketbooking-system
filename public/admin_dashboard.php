@@ -60,77 +60,66 @@ try {
 // include 'admin_header.php';
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
+    <!-- Added Bootstrap 5 and modern fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #64748b;
-            --accent: #f59e0b;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --error: #ef4444;
-            --background: #f8fafc;
-            --surface: #ffffff;
-            --surface-elevated: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
-            --border: #e2e8f0;
-            --border-light: #f1f5f9;
+            --bs-primary: #4f46e5;
+            --bs-primary-rgb: 79, 70, 229;
+            --bs-secondary: #6b7280;
+            --bs-success: #10b981;
+            --bs-info: #06b6d4;
+            --bs-warning: #f59e0b;
+            --bs-danger: #ef4444;
+            --bs-light: #f8fafc;
+            --bs-dark: #1e293b;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            --radius-sm: 6px;
-            --radius: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: var(--font-sans);
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            background: var(--gradient-primary);
             min-height: 100vh;
-            color: var(--text-primary);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            padding: 2rem 1rem;
             position: relative;
             overflow-x: hidden;
         }
 
-        /* Animated background elements */
+        /* Enhanced background with animated elements */
         body::before {
             content: '';
             position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: 
-                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.08) 0%, transparent 50%);
             animation: float 20s ease-in-out infinite;
             z-index: -1;
         }
@@ -141,177 +130,103 @@ try {
             66% { transform: translate(-20px, 20px) rotate(240deg); }
         }
 
-        .dashboard-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0;
-        }
-
-        .header-section {
-            background: var(--surface);
-            border-radius: var(--radius-xl);
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow-lg);
-            backdrop-filter: blur(10px);
+        /* Professional card styling with Bootstrap integration */
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            position: relative;
-            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .header-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
-            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
         }
 
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
+        .header-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            border-top: 4px solid var(--bs-primary);
         }
 
-        .welcome-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
+        /* Modern avatar design */
         .admin-avatar {
-            width: 3.5rem;
-            height: 3.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: 700;
-            font-size: 1.25rem;
-            box-shadow: var(--shadow-md);
-        }
-
-        .welcome-text h1 {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .welcome-text p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-        }
-
-        .header-stats {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-value {
             font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Enhanced typography */
+        .display-title {
+            font-family: 'Poppins', sans-serif;
             font-weight: 700;
-            color: var(--primary);
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-        }
-
-        .main-content {
-            display: grid;
-            gap: 2rem;
-        }
-
-        .section-card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-light);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .section-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-xl);
-            border-color: rgba(37, 99, 235, 0.2);
+            background: linear-gradient(135deg, var(--bs-primary), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .section-title {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
+            font-family: 'Poppins', sans-serif;
             font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
+            color: var(--bs-dark);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
         }
 
         .section-icon {
-            width: 1.5rem;
-            height: 1.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: var(--radius-sm);
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 0.75rem;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
         }
 
-        .button-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-
-        .action-button {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 1rem 1.25rem;
-            background: var(--surface-elevated);
-            border: 2px solid var(--border);
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
+        /* Professional action buttons with Bootstrap styling */
+        .action-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(79, 70, 229, 0.1);
+            border-radius: 16px;
+            padding: 1.25rem;
             text-decoration: none;
+            color: var(--bs-dark);
             font-weight: 500;
-            font-size: 0.9rem;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
             position: relative;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
         }
 
-        .action-button:hover {
-            border-color: var(--primary);
-            background: var(--primary);
+        .action-btn:hover {
+            background: var(--bs-primary);
             color: white;
-            transform: translateY(-2px);
+            border-color: var(--bs-primary);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-lg);
+            text-decoration: none;
         }
 
-        .action-button::before {
+        .action-btn::before {
             content: '';
             position: absolute;
             top: 0;
@@ -322,287 +237,364 @@ try {
             transition: left 0.5s;
         }
 
-        .action-button:hover::before {
+        .action-btn:hover::before {
             left: 100%;
         }
 
-        .button-icon {
-            width: 1.25rem;
-            height: 1.25rem;
-            background: var(--primary);
-            border-radius: var(--radius-sm);
+        .btn-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 0.7rem;
-            transition: background-color 0.3s ease;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
         }
 
-        .action-button:hover .button-icon {
+        .action-btn:hover .btn-icon {
             background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
         }
 
-        .featured-section {
-            grid-column: 1 / -1;
-        }
-
-        .featured-section .button-grid {
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        }
-
-        .featured-section .action-button {
-            padding: 1.5rem;
-            font-size: 1rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        /* Featured section with gradient styling */
+        .featured-btn {
+            background: var(--gradient-primary);
             color: white;
             border: none;
+            box-shadow: var(--shadow-lg);
         }
 
-        .featured-section .action-button:hover {
+        .featured-btn:hover {
             background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
             transform: translateY(-4px) scale(1.02);
         }
 
-        .featured-section .button-icon {
+        .featured-btn .btn-icon {
             background: rgba(255, 255, 255, 0.2);
         }
 
-        .logout-section {
-            margin-top: 3rem;
+        /* Stats cards styling */
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
             text-align: center;
+            backdrop-filter: blur(10px);
         }
 
-        .logout-button {
-            background: linear-gradient(135deg, var(--error), #dc2626);
-            color: white;
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--bs-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        /* Professional logout button */
+        .logout-btn {
+            background: linear-gradient(135deg, var(--bs-danger), #dc2626);
             border: none;
-            padding: 0.875rem 2rem;
-            border-radius: var(--radius-md);
+            border-radius: 12px;
+            padding: 0.875rem 2.5rem;
+            color: white;
             font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1rem;
             box-shadow: var(--shadow-md);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .logout-button:hover {
+        .logout-btn:hover {
             background: linear-gradient(135deg, #dc2626, #b91c1c);
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
+            color: white;
         }
 
-        /* Responsive design */
+        /* Responsive improvements */
         @media (max-width: 768px) {
-            body {
+            .admin-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.25rem;
+            }
+            
+            .display-title {
+                font-size: 1.75rem;
+            }
+            
+            .action-btn {
                 padding: 1rem;
             }
-
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .header-stats {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 1rem;
-            }
-
-            .welcome-text h1 {
-                font-size: 1.5rem;
-            }
-
-            .button-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .featured-section .button-grid {
-                grid-template-columns: 1fr;
+            
+            .btn-icon {
+                width: 40px;
+                height: 40px;
             }
         }
 
-        @media (max-width: 480px) {
-            .header-section {
-                padding: 1.5rem;
-            }
-
-            .section-card {
-                padding: 1rem;
-            }
-
-            .action-button {
-                padding: 0.875rem 1rem;
-            }
-
-            .featured-section .action-button {
-                padding: 1.25rem;
-            }
-        }
-
-        /* Loading animation */
+        /* Loading and animation states */
         .loading {
             opacity: 0.7;
             pointer-events: none;
         }
 
-        /* Success animation for clicks */
-        @keyframes ripple {
-            from {
-                transform: scale(0);
-                opacity: 1;
-            }
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
         }
 
-        .action-button::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.6);
-            width: 100px;
-            height: 100px;
-            margin-left: -50px;
-            margin-top: -50px;
-            animation: ripple 0.6s;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .action-button:active::after {
-            opacity: 1;
-            transform: scale(0);
-            transition: 0s;
+        .pulse {
+            animation: pulse 2s infinite;
         }
     </style>
 </head>
 <body>
-    <div class="dashboard-container">
-        <!-- Header Section -->
-        <div class="header-section">
-            <div class="header-content">
-                <div class="welcome-section">
-                    <div class="admin-avatar">
-                        <?php echo strtoupper(substr($admin_name, 0, 1)); ?>
+    <!-- Bootstrap container with improved structure -->
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-10">
+                
+                <!-- Header Section -->
+                <div class="dashboard-card header-card mb-4">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="d-flex align-items-center">
+                                    <div class="admin-avatar me-4">
+                                        <?php echo strtoupper(substr($admin_name, 0, 1)); ?>
+                                    </div>
+                                    <div>
+                                        <h1 class="display-title display-6 mb-1">Admin Dashboard</h1>
+                                        <p class="text-muted mb-0 fs-5">Welcome back, <strong><?php echo $admin_name; ?></strong>!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="stat-card">
+                                            <div class="stat-value" id="current-time"></div>
+                                            <div class="stat-label">Current Time</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-card">
+                                            <div class="stat-value">
+                                                <i class="bi bi-circle-fill text-success"></i> Online
+                                            </div>
+                                            <div class="stat-label">Status</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="welcome-text">
-                        <h1>Admin Dashboard</h1>
-                        <p>Welcome back, <?php echo $admin_name; ?>!</p>
+                </div>
+
+                <!-- Featured Section -->
+                <div class="dashboard-card mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                            Quick Access - Trip Management
+                        </h2>
+                        <div class="row">
+                            <div class="col-12">
+                                <button class="action-btn featured-btn w-100" onclick="location.href='view_trip_stop_times.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-clock"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">View Trip Stop Times</div>
+                                        <small class="opacity-75">Monitor and manage trip schedules</small>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="header-stats">
-                    <div class="stat-item">
-                        <div class="stat-value" id="current-time"></div>
-                        <div class="stat-label">Current Time</div>
+
+                <!-- Core Entities Section -->
+                <div class="dashboard-card mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            Core Entities Management
+                        </h2>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <button class="action-btn w-100" onclick="location.href='view_companies.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-building"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Companies</div>
+                                        <small class="text-muted">Manage transport companies</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="action-btn w-100" onclick="location.href='view_cars.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-car-front"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Vehicles</div>
+                                        <small class="text-muted">Fleet management</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="action-btn w-100" onclick="location.href='view_drivers.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-person-badge"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Drivers</div>
+                                        <small class="text-muted">Driver profiles & assignments</small>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-value">Online</div>
-                        <div class="stat-label">Status</div>
+                </div>
+
+                <!-- Network Operations Section -->
+                <div class="dashboard-card mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="bi bi-map"></i>
+                            </div>
+                            Network & Operations
+                        </h2>
+                        <div class="row g-3">
+                            <div class="col-md-6 col-lg-3">
+                                <button class="action-btn w-100" onclick="location.href='view_stops.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Stops</div>
+                                        <small class="text-muted">Bus stop locations</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <button class="action-btn w-100" onclick="location.href='view_routes.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-signpost-2"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Routes</div>
+                                        <small class="text-muted">Route planning</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <button class="action-btn w-100" onclick="location.href='view_route_stops.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-pin-map"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Route Stops</div>
+                                        <small class="text-muted">Stop assignments</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <button class="action-btn w-100" onclick="location.href='view_trips.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-bus-front"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Trips</div>
+                                        <small class="text-muted">Trip scheduling</small>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="main-content">
-            <!-- Featured Section -->
-            <div class="section-card featured-section">
-                <div class="section-title">
-                    <div class="section-icon">⚡</div>
-                    Quick Access - Trip Management
+                <!-- Scheduling & Bookings Section -->
+                <div class="dashboard-card mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+                            Scheduling & Bookings
+                        </h2>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <button class="action-btn w-100" onclick="location.href='view_daily_schedules.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-calendar3"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Daily Schedules</div>
+                                        <small class="text-muted">Schedule management</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="action-btn w-100" onclick="location.href='view_destination_prices.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-currency-dollar"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Pricing</div>
+                                        <small class="text-muted">Destination prices</small>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="action-btn w-100" onclick="location.href='view_tickets.php'">
+                                    <div class="btn-icon">
+                                        <i class="bi bi-ticket-perforated"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <div class="fw-semibold">Bookings</div>
+                                        <small class="text-muted">Ticket requests</small>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="button-grid">
-                    <button class="action-button" onclick="location.href='view_trip_stop_times.php'">
-                        <div class="button-icon">🕐</div>
-                        View Trip Stop Times
-                    </button>
-                </div>
-            </div>
 
-            <!-- Core Entities Section -->
-            <div class="section-card">
-                <div class="section-title">
-                    <div class="section-icon">🏢</div>
-                    Core Entities Management
+                <!-- Logout Section -->
+                <div class="text-center mt-5">
+                    <form action="admin_logout.php" method="post" class="d-inline">
+                        <button type="submit" class="btn logout-btn" onclick="return confirmLogout()">
+                            <i class="bi bi-box-arrow-right me-2"></i>
+                            Logout
+                        </button>
+                    </form>
                 </div>
-                <div class="button-grid">
-                    <button class="action-button" onclick="location.href='view_companies.php'">
-                        <div class="button-icon">🏢</div>
-                        View Companies
-                    </button>
-                    <button class="action-button" onclick="location.href='view_cars.php'">
-                        <div class="button-icon">🚗</div>
-                        View Cars
-                    </button>
-                    <button class="action-button" onclick="location.href='view_drivers.php'">
-                        <div class="button-icon">👨‍💼</div>
-                        View Drivers
-                    </button>
-                </div>
-            </div>
 
-            <!-- Network Operations Section -->
-            <div class="section-card">
-                <div class="section-title">
-                    <div class="section-icon">🗺️</div>
-                    Network & Operations
-                </div>
-                <div class="button-grid">
-                    <button class="action-button" onclick="location.href='view_stops.php'">
-                        <div class="button-icon">🚏</div>
-                        View Stops
-                    </button>
-                    <button class="action-button" onclick="location.href='view_routes.php'">
-                        <div class="button-icon">🛤️</div>
-                        View Routes
-                    </button>
-                    <button class="action-button" onclick="location.href='view_route_stops.php'">
-                        <div class="button-icon">📍</div>
-                        View Route Stops
-                    </button>
-                    <button class="action-button" onclick="location.href='view_trips.php'">
-                        <div class="button-icon">🚌</div>
-                        View Trips
-                    </button>
-                </div>
             </div>
-
-            <!-- Scheduling & Bookings Section -->
-            <div class="section-card">
-                <div class="section-title">
-                    <div class="section-icon">📅</div>
-                    Scheduling & Bookings
-                </div>
-                <div class="button-grid">
-                    <button class="action-button" onclick="location.href='view_daily_schedules.php'">
-                        <div class="button-icon">📅</div>
-                        View Daily Schedules
-                    </button>
-                    <button class="action-button" onclick="location.href='view_destination_prices.php'">
-                        <div class="button-icon">💰</div>
-                        View Destination Prices
-                    </button>
-                    <button class="action-button" onclick="location.href='view_tickets.php'">
-                        <div class="button-icon">🎫</div>
-                        View Ticket Booking Requests
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Logout Section -->
-        <div class="logout-section">
-            <form action="admin_logout.php" method="post">
-                <button type="submit" class="logout-button" onclick="return confirmLogout()">
-                    🚪 Logout
-                </button>
-            </form>
         </div>
     </div>
 
-
+    <!-- Added Bootstrap JS and enhanced JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Update current time
         function updateTime() {
@@ -624,37 +616,12 @@ try {
         }
 
         // Client-side prevention for back/forward (UX enhancement, not security)
-        // This forces a full page reload if accessed via browser history,
-        // ensuring the PHP session checks are always performed.
         if (performance && performance.navigation.type === performance.navigation.TYPE_BACK_FORWARD) {
             location.reload(true);
         }
 
-        // Add click animations to buttons
-        document.querySelectorAll('.action-button').forEach(button => {
-            button.addEventListener('click', function(e) {
-                // Create ripple effect
-                const ripple = document.createElement('span');
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.height, rect.width);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                ripple.classList.add('ripple');
-                
-                this.appendChild(ripple);
-                
-                setTimeout(() => {
-                    ripple.remove();
-                }, 600);
-            });
-        });
-
-        // Add loading state to buttons when clicked
-        document.querySelectorAll('.action-button').forEach(button => {
+        // Enhanced button interactions
+        document.querySelectorAll('.action-btn').forEach(button => {
             button.addEventListener('click', function() {
                 if (this.onclick) {
                     this.classList.add('loading');
@@ -663,6 +630,18 @@ try {
                     }, 1000);
                 }
             });
+        });
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add loading animation to page
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.3s ease-in-out';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
         });
     </script>
 </body>
